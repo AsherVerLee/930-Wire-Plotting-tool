@@ -61,7 +61,7 @@ export const LandingModal = ({ open, onOpenChange }: LandingModalProps) => {
                     <div className="p-2 bg-blue-100 rounded-lg">
                       <FileText className="h-6 w-6 text-blue-600" />
                     </div>
-                    <CardTitle className="text-xl">New Project</CardTitle>
+                    <CardTitle className="text-xl">New project</CardTitle>
                   </div>
                   <CardDescription className="text-base">
                     Start fresh with a blank canvas

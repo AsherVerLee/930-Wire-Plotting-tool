@@ -10,14 +10,11 @@ export async function exportPNG(el: HTMLElement, dpi = 192) {
     quality: 1,
   });
 
-  if (window.electronAPI?.exportPNG) {
-    await window.electronAPI.exportPNG(dataUrl);
-  } else {
-    const a = document.createElement("a");
-    a.href = dataUrl;
-    a.download = `diagram.png`;
-    a.click();
-  }
+  // Web-based download
+  const a = document.createElement("a");
+  a.href = dataUrl;
+  a.download = `circuit-diagram-${new Date().toISOString().split('T')[0]}.png`;
+  a.click();
 }
 
 export async function exportPDF(el: HTMLElement, dpi = 192) {
@@ -34,34 +31,24 @@ export async function exportPDF(el: HTMLElement, dpi = 192) {
   const pdf = new jsPDF({ orientation: img.width > img.height ? "l" : "p", unit: "pt", format: [img.width, img.height] });
   pdf.addImage(dataUrl, "PNG", 0, 0, img.width, img.height);
 
-  if (window.electronAPI?.exportPDF) {
-    await window.electronAPI.exportPDF(pdf.output("datauristring"));
-  } else {
-    pdf.save("diagram.pdf");
-  }
+  // Web-based download
+  pdf.save(`circuit-diagram-${new Date().toISOString().split('T')[0]}.pdf`);
 }
 
 export async function saveProject(dto: DiagramStateDto) {
   const json = JSON.stringify(dto, null, 2);
-  if (window.electronAPI?.saveFile) {
-    await window.electronAPI.saveFile(json, [{ name: "Wiring Project", extensions: ["json"] }]);
-    return;
-  }
+  // Web-based download
   const blob = new Blob([json], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `wiring-project.json`;
+  a.download = `circuit-project-${new Date().toISOString().split('T')[0]}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }
 
 export async function loadProject(): Promise<DiagramStateDto | null> {
-  if (window.electronAPI?.openFile) {
-    const content = await window.electronAPI.openFile([{ name: "Wiring Project", extensions: ["json"] }]);
-    if (!content) return null;
-    return JSON.parse(content) as DiagramStateDto;
-  }
+  // Web-based file picker
   return new Promise((resolve) => {
     const inp = document.createElement("input");
     inp.type = "file";

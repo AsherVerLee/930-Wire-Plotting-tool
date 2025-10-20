@@ -1,17 +1,16 @@
 {
-  "name": "vite_react_shadcn_ts",
+  "name": "circuitpilot-web",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.5.0",
   "type": "module",
+  "description": "CircuitPilot v1.5 - Modern web-based circuit diagram editor for FRC robotics teams",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "electron:compile": "cd electron && tsc && cd .. && mv dist/electron/main.js dist/electron/main.cjs && mv dist/electron/preload.js dist/electron/preload.cjs",
-    "electron:dev": "npm run electron:compile && VITE_DEV_SERVER_URL=http://localhost:8080 npx electron dist/electron/main.cjs",
-    "start": "npm run dev & sleep 3 && npm run electron:dev"
+    "start": "npm run dev"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -50,7 +49,6 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "date-fns": "^3.6.0",
-    "electron": "^30.5.1",
     "embla-carousel-react": "^8.6.0",
     "html-to-image": "^1.11.13",
     "identity-obj-proxy": "^3.0.0",

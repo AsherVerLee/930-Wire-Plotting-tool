@@ -1,4 +1,4 @@
-# 🔌 CircuitPilot - 930 Wire Plotting Tool
+#  CircuitPilot - 930 Wire Plotting Tool
 
 > **A modern, interactive circuit diagram editor designed for FRC robotics teams**
 
@@ -81,12 +81,12 @@ npm run build
 npm run make
 ```
 
-## Development
+##  Development
 
 ### Tech Stack
 
 - **Frontend**: React 18 + TypeScript
-- **Desktop**: Electron with Forge
+- **Desktop**: Electron with Forge (In progress)
 - **Styling**: Tailwind CSS + shadcn/ui components
 - **State Management**: Zustand
 - **Build Tool**: Vite
@@ -160,6 +160,7 @@ We welcome contributions from the FRC community! Please see our [Contributing Gu
 - Follow the existing ESLint configuration
 - Write tests for new features
 - Update documentation as needed
+- Comment!
 
 ##  License
 
@@ -167,16 +168,16 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ##  Acknowledgments
 
-- **Team 930**: The Mukwonago Bears robotics team
+- **Team 930**: The Mukwonago Bears
 - **FRC Community**: For inspiration and feedback
 - **Open Source Libraries**: React, Electron, and the amazing ecosystem
 
 ##  Support
 
-- **Issues**: [GitHub Issues](https://github.com/AsherVerLee/930-Wire-Plotting-tool/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/AsherVerLee/930-Wire-Plotting-tool/discussions)
-- **Team Contact**: [team930@example.com](mailto:team930@example.com)
+- **Team Contact**: [team930@gmail.com](mailto:team930@gmail.com)
+- **Creator Contact**: [asher.verlee@gmail.com] (mailto:asher.verlee@gmail.com)
 
 ---
 
 **Built with ❤️ for the FRC community by Team 930**
+**Asher VerLee**

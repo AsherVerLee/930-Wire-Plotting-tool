@@ -673,7 +673,7 @@ const ComponentDraggable = ({ component, definition, onMouseDown, onTerminalClic
     </g>
   );
 };
-
+//Clanker -AAron
 function terminalColor(type: Terminal["type"]) {
   return terminalColors[type];
 }
